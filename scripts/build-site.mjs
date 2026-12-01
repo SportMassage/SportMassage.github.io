@@ -275,7 +275,9 @@ function main() {
     }
 
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), buildSitemap());
-    for (const file of ['robots.txt', 'CNAME']) fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
+    // Google Search Console ownership file(s) (google<token>.html) must be served from the site root as is.
+    const verificationFiles = fs.readdirSync(ROOT).filter(f => /^google[0-9a-f]+\.html$/.test(f));
+    for (const file of ['robots.txt', 'CNAME', ...verificationFiles]) fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
     // assets/css/style.css is the Tailwind input; only the compiled tailwind.min.css is published.
     fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), {
         recursive: true,
