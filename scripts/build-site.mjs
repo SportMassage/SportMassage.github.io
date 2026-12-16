@@ -47,6 +47,8 @@ const absUrl = (locale, page) => SITE + pageUrl(locale, page);
 const normalize = (s) => s.replace(/\s+/g, ' ').trim();
 
 const CHECK_ONLY = process.argv.includes('--check');
+// Replaces {year} in translated text (the footer copyright line).
+const YEAR = String(new Date().getFullYear());
 
 const errors = [];
 const warnings = [];
@@ -119,7 +121,7 @@ function render(template, locale, page, i18n, versions) {
         const $el = $(el);
         const value = t[$el.attr('data-i18n')];
         if (el.tagName === 'title') $el.text(value);
-        else $el.html(value);
+        else $el.html(value.replaceAll('{year}', YEAR));
         $el.removeAttr('data-i18n');
     });
 
