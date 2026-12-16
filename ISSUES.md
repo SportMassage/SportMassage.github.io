@@ -24,11 +24,13 @@ Result in one line: nothing is broken for most visitors; 0 `npm audit` vulnerabi
 ## P0: fix first
 
 ### 2. Phone number and brand on the entrance photo contradict the site (still open, re-verified)
+**Update 2026-12-16:** fixed on the page with a caption (`loc_venue_note`): the centre is a workspace shared by independent practitioners; clients book on +48 731 532 331. The photo itself is unchanged.
 `assets/img/entrance.jpg` (shown in the contacts section) still shows the sign "Centrum Masażu i Refleksologii" with phone **506 008 206** on the door and the wall sign, plus "fizjoterapia, bańki lekarskie" and "Leczymy i relaksujemy". The site says **+48 731 532 331** and the brand "Dmitry"; physiotherapy and cupping are not offered here.
 
 **Change:** explain it on the page (e.g. a caption "Gabinet w Centrum Masażu i Refleksologii, szyld po lewej") or retake or crop the photo so no foreign phone number is visible. Make sure the number customers should use is the one on the site.
 
 ### 5. Contradictory durations and name (still open, re-verified in the output)
+**Update 2026-12-16:** fixed: children's massage is 60 min, the same as for adults; the Latin spelling is "Dmitry" everywhere. Kinesiotaping 30–45 min is still unconfirmed.
 - Children's massage: card says **45 min** (`s5_time`), the pricing card "Masaż do wyboru" (which lists "dziecięcy") says **60 minut** (`time_60`).
 - Kinesiotaping: **30–45 minut** is now the same in the HTML and all locales, but it is still an unconfirmed value. The service card (`s2_time`) shows only "Aplikacja • 100 zł".
 - Name: "Dmitry" (brand, title, header), "Dzmitry" (Polish About text and `meta_description`), "Дмитро" / "Дмитрий" (UA / RU).
@@ -152,6 +154,7 @@ The only favicon is an emoji inside a `data:` SVG. Google Search does not use `d
 **Change:** have a native reader check the `ua` and `ru` blocks, and align the meaning with `pl`.
 
 ### 31. Footer year is hardcoded (new, low)
+**Update 2026-12-16:** fixed: `{year}` is filled in at build time. A new year shows only after a deploy.
 `footer_text` says "© 2026" in all four locales; it will be wrong from 1 January 2027.
 
 **Change:** drop the year or let the build replace a `{{year}}` token with `new Date().getFullYear()`.
