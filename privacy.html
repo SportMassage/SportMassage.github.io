@@ -16,6 +16,9 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://sportmassage.pl/privacy.html">
+    <meta name="theme-color" content="#08111F">
+    <meta name="description" data-i18n-content="privacy_meta_description"
+        content="Jakie dane przetwarza gabinet masażu Dmitry w Warszawie, w jakim celu i jakie masz prawa.">
     <title data-i18n="privacy_page_title">Polityka prywatności | Dmitry Masaż Warszawa</title>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💆‍♂️</text></svg>">
@@ -28,12 +31,31 @@
     <a href="#main" data-i18n="skip_link"
         class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:inline-flex focus:items-center focus:min-h-11 focus:px-4 focus:rounded-xl focus:bg-theme-teal focus:text-theme-base focus:text-sm focus:font-bold">Przejdź do treści</a>
 
-    <div id="lang-suggest" hidden class="fixed inset-x-0 top-16 z-40 px-4 pt-2">
+    <div id="analytics-notice" role="dialog" aria-labelledby="analytics-notice-title" hidden
+        class="fixed inset-x-0 bottom-0 z-[60] p-2 sm:p-4">
         <div
-            class="max-w-3xl mx-auto px-4 py-2 rounded-2xl border border-theme-border bg-theme-surface soft-shadow flex items-center gap-3">
-            <p id="lang-suggest-text" class="flex-1 text-sm text-theme-muted"></p>
+            class="max-w-3xl mx-auto p-3 sm:p-5 rounded-2xl border border-theme-border bg-theme-surface soft-shadow flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div class="flex-1 text-sm text-theme-muted">
+                <p id="analytics-notice-title" class="sr-only sm:not-sr-only font-bold text-white sm:mb-1" data-i18n="consent_title">Pliki cookies i statystyki</p>
+                <p data-i18n="consent_text">Za Twoją zgodą używam Google Analytics do statystyk odwiedzin. Bez zgody nic nie jest wysyłane do Google.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+                <button type="button" id="analytics-reject"
+                    class="flex-1 sm:flex-none px-5 min-h-11 rounded-xl border border-theme-border bg-theme-card hover:border-theme-teal text-white font-semibold text-sm transition"
+                    data-i18n="consent_reject">Odrzucam</button>
+                <button type="button" id="analytics-accept"
+                    class="flex-1 sm:flex-none px-5 min-h-11 rounded-xl bg-theme-teal hover:bg-theme-teal-dark text-theme-base font-bold text-sm transition"
+                    data-i18n="consent_accept">Akceptuję</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lang-suggest" hidden role="region" aria-labelledby="lang-suggest-text" class="absolute inset-x-0 top-16 z-40 px-4 pt-2">
+        <div
+            class="max-w-3xl mx-auto px-4 py-2 rounded-2xl border border-theme-border bg-theme-surface soft-shadow flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-1">
+            <p id="lang-suggest-text" class="basis-full sm:flex-1 text-sm text-theme-muted"></p>
             <a id="lang-suggest-go" href="/"
-                class="shrink-0 inline-flex items-center px-4 min-h-11 rounded-xl bg-theme-teal hover:bg-theme-teal-dark text-theme-base font-bold text-sm transition"></a>
+                class="flex-1 sm:flex-none inline-flex items-center justify-center px-4 min-h-11 rounded-xl bg-theme-teal hover:bg-theme-teal-dark text-theme-base font-bold text-sm transition"></a>
             <button type="button" id="lang-suggest-close"
                 class="shrink-0 w-11 min-h-11 inline-flex items-center justify-center rounded-xl text-theme-muted hover:text-white transition">
                 <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
@@ -47,13 +69,13 @@
                 data-i18n="privacy_back">← Strona główna</a>
 
             <div class="flex items-center bg-theme-surface border border-theme-border rounded-xl p-0.5 text-sm">
-                <a href="/" id="btn-pl" data-lang="pl" lang="pl" hreflang="pl" aria-label="Język polski"
+                <a href="/" id="btn-pl" data-lang="pl" lang="pl" hreflang="pl" aria-label="PL, Język polski"
                     class="lang-btn inline-flex items-center px-2.5 min-h-11 rounded-lg text-theme-muted hover:text-white transition">PL</a>
-                <a href="/" id="btn-ua" data-lang="ua" lang="uk" hreflang="uk" aria-label="Українська мова"
+                <a href="/" id="btn-ua" data-lang="ua" lang="uk" hreflang="uk" aria-label="UA, Українська мова"
                     class="lang-btn inline-flex items-center px-2.5 min-h-11 rounded-lg text-theme-muted hover:text-white transition">UA</a>
-                <a href="/" id="btn-ru" data-lang="ru" lang="ru" hreflang="ru" aria-label="Русский язык"
+                <a href="/" id="btn-ru" data-lang="ru" lang="ru" hreflang="ru" aria-label="RU, Русский язык"
                     class="lang-btn inline-flex items-center px-2.5 min-h-11 rounded-lg text-theme-muted hover:text-white transition">RU</a>
-                <a href="/" id="btn-en" data-lang="en" lang="en" hreflang="en" aria-label="English language"
+                <a href="/" id="btn-en" data-lang="en" lang="en" hreflang="en" aria-label="EN, English language"
                     class="lang-btn inline-flex items-center px-2.5 min-h-11 rounded-lg text-theme-muted hover:text-white transition">EN</a>
             </div>
         </div>
@@ -106,25 +128,6 @@
             class="hover:text-white transition inline-flex items-center min-h-11"
             data-i18n="cookie_settings">Ustawienia cookies</button>
     </footer>
-
-    <div id="analytics-notice" role="dialog" aria-labelledby="analytics-notice-title" hidden
-        class="fixed inset-x-0 bottom-0 z-[60] p-2 sm:p-4">
-        <div
-            class="max-w-3xl mx-auto p-3 sm:p-5 rounded-2xl border border-theme-border bg-theme-surface soft-shadow flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <div class="flex-1 text-sm text-theme-muted">
-                <p id="analytics-notice-title" class="sr-only sm:not-sr-only font-bold text-white sm:mb-1" data-i18n="consent_title">Pliki cookies i statystyki</p>
-                <p data-i18n="consent_text">Za Twoją zgodą używam Google Analytics do statystyk odwiedzin. Bez zgody nic nie jest wysyłane do Google.</p>
-            </div>
-            <div class="flex gap-2 shrink-0">
-                <button type="button" id="analytics-reject"
-                    class="flex-1 sm:flex-none px-5 min-h-11 rounded-xl border border-theme-border bg-theme-card hover:border-theme-teal text-white font-semibold text-sm transition"
-                    data-i18n="consent_reject">Odrzucam</button>
-                <button type="button" id="analytics-accept"
-                    class="flex-1 sm:flex-none px-5 min-h-11 rounded-xl bg-theme-teal hover:bg-theme-teal-dark text-theme-base font-bold text-sm transition"
-                    data-i18n="consent_accept">Akceptuję</button>
-            </div>
-        </div>
-    </div>
 
     <script src="assets/js/app.js"></script>
 </body>

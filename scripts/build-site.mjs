@@ -23,8 +23,8 @@ const SITE = 'https://sportmassage.pl';
 // for <html lang> and hreflang (Ukrainian is `ua` in the code but must be `uk` for search engines).
 const LOCALES = [
     { key: 'pl', htmlLang: 'pl', prefix: '', ogLocale: 'pl_PL' },
-    { key: 'ua', htmlLang: 'uk', prefix: '/uk', ogLocale: 'uk_UA' },
-    { key: 'ru', htmlLang: 'ru', prefix: '/ru', ogLocale: 'ru_RU' },
+    { key: 'ua', htmlLang: 'uk', prefix: '/uk', ogLocale: 'uk_UA', cyrillic: true },
+    { key: 'ru', htmlLang: 'ru', prefix: '/ru', ogLocale: 'ru_RU', cyrillic: true },
     { key: 'en', htmlLang: 'en', prefix: '/en', ogLocale: 'en_US' }
 ];
 const DEFAULT_LOCALE = LOCALES[0];
@@ -98,7 +98,7 @@ function validate(i18n, templates) {
         if (!used.has(k)) warnings.push(`unused key "${k}" (no template or build step uses it)`);
     }
 
-    // The template's inline text is the Polish fallback; it must not drift from pl
+    // The template's inline text and attributes are the Polish fallback; it must not drift from pl
     // (a warning in the build, an error with --check).
     const drift = CHECK_ONLY ? errors : warnings;
     const pl = i18n[DEFAULT_LOCALE.key];
@@ -108,6 +108,13 @@ function validate(i18n, templates) {
             if (typeof pl[key] !== 'string') return;
             const expected = normalize(cheerio.load(`<div>${pl[key]}</div>`)('div').text());
             if (normalize($(el).text()) !== expected) drift.push(`${file}: inline text of "${key}" differs from pl`);
+        });
+        $('*').each((_, el) => {
+            for (const [name, key] of Object.entries(el.attribs || {})) {
+                if (!name.startsWith('data-i18n-') || typeof pl[key] !== 'string') continue;
+                const attr = name.slice('data-i18n-'.length);
+                if (normalize($(el).attr(attr) ?? '') !== normalize(pl[key])) drift.push(`${file}: fallback "${attr}" of "${key}" differs from pl`);
+            }
         });
     }
 }
@@ -175,6 +182,13 @@ function render(template, locale, page, i18n, versions) {
             else if (v === './') $(el).attr(attr, locale.prefix + '/');
         }
     });
+
+    // Cyrillic pages also need their font subset early (added after step 5, so the path is final).
+    if (locale.cyrillic) {
+        const font = 'assets/fonts/manrope-cyrillic-wght-normal.woff2';
+        $('link[rel="preload"][as="font"]').first().after(
+            `\n    <link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`);
+    }
 
     // 6. Language switcher: real links to the same page in each language.
     $('a[data-lang]').each((_, el) => {
@@ -275,6 +289,11 @@ function main() {
             fs.writeFileSync(dest, render(html, locale, page, i18n, versions));
         }
     }
+
+    // GitHub Pages serves /404.html for any missing URL. It is one page for all languages.
+    let notFound = read('404.html');
+    for (const [file, hash] of Object.entries(versions)) notFound = notFound.replace('/' + file + '"', `/${file}?v=${hash}"`);
+    fs.writeFileSync(path.join(OUT, '404.html'), notFound);
 
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), buildSitemap());
     // Google Search Console ownership file(s) (google<token>.html) must be served from the site root as is.

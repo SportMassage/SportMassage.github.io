@@ -6,6 +6,16 @@ Priority: **P0** = fix now (trust, legal, broken), **P1** = important, **P2** = 
 
 Result in one line: nothing is broken for most visitors; 0 `npm audit` vulnerabilities; the live site is byte-identical to the local build. Two P0 content items and the P1 items still need your decisions or material; the code-level findings are all P2, plus one legal P1 (privacy policy).
 
+**Update 2026-12-16 (web quality audit, branch `fix/web-quality-audit`, not deployed yet):**
+
+- Fixed: #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #28, #32. The footer "Telegram: @Dmitry_waw" in #25 reads the same in every language and was left as is.
+- #15, partly: the repeated booking links now tell screen readers which service they book. Prefilled WhatsApp text is still open.
+- #27, partly: `theme-color` added. The favicon and `apple-touch-icon` are images and are still open.
+- #29, partly: added `ci.yml` and set `cancel-in-progress: false`. The action versions were already bumped.
+- Also fixed (not listed below): the cookie banner could hide the keyboard focus; the language buttons' accessible names now include the visible letters; the privacy pages have a meta description.
+- Still open: images (#7), wording and content (#6, #30), privacy policy (#16).
+- `npm audit` now reports 4 moderate issues in `cheerio`'s dependencies (build time only). There is no non-breaking fix yet.
+
 ---
 
 ## Verified OK in this audit
