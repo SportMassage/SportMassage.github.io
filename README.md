@@ -12,7 +12,7 @@ npm run build
 npx serve _site
 ```
 
-`npm run build` builds the CSS and then generates one page per language into `_site/`: `/` (Polish), `/uk/`, `/ru/` and `/en/`, each with its own `privacy.html`, plus `sitemap.xml`. Serve `_site`, not the repo root: the repo-root `index.html` and `privacy.html` are only the Polish **templates** (opening them directly works as a Polish preview, but they have no `hreflang`, no other languages and no sitemap).
+`npm run build` builds the CSS and then generates one page per language into `_site/`: `/` (Polish), `/uk/`, `/ru/` and `/en/`, each with its own `privacy.html`, plus `sitemap.xml` and the `404.html` page. Serve `_site`, not the repo root: the repo-root `index.html` and `privacy.html` are only the Polish **templates** (opening them directly works as a Polish preview, but they have no `hreflang`, no other languages and no sitemap).
 
 After editing markup or copy, run `npm run build` again. While editing styles, keep the CSS rebuilding in a second terminal (it does not regenerate the pages):
 
@@ -33,7 +33,7 @@ One-time setup: in the repository go to **Settings → Pages → Build and deplo
 - `assets/css/style.css` is the Tailwind input (plus a few custom classes).
 - `tailwind.config.js` holds the colour tokens. Use `bg-theme-base`, `text-theme-muted` and so on instead of hex values.
 - Keep body text at 14px or larger (`text-sm`+) and interactive elements at least 44px tall (`min-h-11`).
-- Tailwind only emits classes it finds in `index.html`, `privacy.html` and `assets/js/*.js`, so rebuild (or run `watch`) after adding a new class.
+- Tailwind only emits classes it finds in `index.html`, `privacy.html`, `404.html` and `assets/js/*.js`, so rebuild (or run `watch`) after adding a new class.
 
 ## Content and translations
 
@@ -53,6 +53,7 @@ There is no runtime translation. `assets/js/app.js` shows a dismissible banner t
 ```
 index.html                    Polish template of the whole page (also SEO, JSON-LD, Consent Mode defaults)
 privacy.html                 Polish template of the privacy policy
+404.html                      "page not found" in all four languages (GitHub Pages serves it)
 i18n/translations.js          i18n strings (pl, ua, ru, en); not shipped to the browser
 scripts/build-site.mjs        generates _site/ (all languages, sitemap.xml)
 assets/css/style.css          Tailwind input
@@ -63,5 +64,6 @@ assets/img/                   photos
 assets/fonts/                 self-hosted Manrope (woff2, SIL OFL)
 tailwind.config.js            theme colours and content paths
 .github/workflows/deploy.yml  build + deploy to GitHub Pages
+.github/workflows/ci.yml      translation check + build on pull requests and non-main branches
 robots.txt, CNAME           copied into _site/ as they are (sitemap.xml is generated)
 ```
